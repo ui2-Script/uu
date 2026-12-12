@@ -30,3 +30,6 @@ include(":plugins")
 rootDir.resolve("plugins")
     .listFiles { file -> file.isDirectory && file.resolve("build.gradle.kts").exists() }!!
     .forEach { include(":plugins:${it.name}") }
+
+include(":MessageBuffer")
+project(":MessageBuffer").projectDir = file("plugins/MessageBuffer")
